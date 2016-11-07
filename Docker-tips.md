@@ -1,6 +1,6 @@
     docker [option] [command] [arguments]
 
-To view all available subcommands, type:
+#### To view all available subcommands, type:
 
     docker
 
@@ -49,10 +49,59 @@ the complete list of available subcommands includes:
     volume    Manage Docker volumes
     wait      Block until a container stops, then print its exit code
 
-To view the switches available to a specific command, type:
+#### To view the switches available to a specific command, type:
 
     docker **docker-subcommand** --help
 
-To view system-wide information about Docker, use:
+#### To view system-wide information about Docker, use:
 
     docker info
+
+#### To see docker logs
+
+    docker logs -f ${CONTAINER_NAME | CONTAINER_ID}
+
+#### To inspect docker container
+
+    docker inspect ${CONTAINER_NAME | CONTAINER_ID}
+
+#### To start docker container
+
+    docker start ${CONTAINER_NAME | CONTAINER_ID}
+
+#### To stop docker container
+
+    docker stop ${CONTAINER_NAME | CONTAINER_ID}
+
+#### To remove docker container
+
+    docker rm ${CONTAINER_NAME | CONTAINER_ID}
+
+#### To see all active containers
+
+    docker ps
+
+#### To see all containers
+
+    docker ps -a
+
+#### To stop all containers
+
+    docker stop $(docker ps -aq)
+
+#### To remove all containers
+
+    docker rm $(docker ps -aq)
+
+#### To remove an image
+
+    docker rmi -f IMAGE_ID
+
+#### To remove all images
+
+    docker rmi -f $(docker images -q)
+
+#### Shell Access
+For debugging and maintenance purposes you may want access the containers shell.
+
+    docker exec -it ${CONTAINER_NAME | CONTAINER_ID} /bin/bash

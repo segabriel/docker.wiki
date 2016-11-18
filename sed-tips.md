@@ -1,0 +1,1 @@
+    RUN sed -i 's/\!includedir \/etc\/mysql\/conf.d\//includedir \/etc\/mysql\/conf.d\//' /etc/mysql/my.cnf

@@ -101,6 +101,10 @@ the complete list of available subcommands includes:
 
     docker rmi -f $(docker images -q)
 
+#### To remove all volumes
+
+    docker volume rm $(docker volume ls -q)
+
 #### Shell Access
 For debugging and maintenance purposes you may want access the containers shell.
 

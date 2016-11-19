@@ -105,6 +105,10 @@ the complete list of available subcommands includes:
 
     docker volume rm $(docker volume ls -q)
 
+#### To remove all untagged images
+
+    docker rmi -f $(docker images | grep "^<none>" | awk "{print $3}")
+
 #### Shell Access
 For debugging and maintenance purposes you may want access the containers shell.
 

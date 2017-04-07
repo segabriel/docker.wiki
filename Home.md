@@ -107,7 +107,7 @@ the complete list of available subcommands includes:
 
 #### To remove all untagged images
 
-    docker rmi -f $(docker images | grep "^<none>" | awk "{print $3}")
+   docker rmi $(docker images -f "dangling=true" -q)
 
 #### Shell Access
 For debugging and maintenance purposes you may want access the containers shell.

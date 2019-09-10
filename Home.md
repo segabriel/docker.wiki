@@ -105,6 +105,10 @@ the complete list of available subcommands includes:
 
     docker volume rm $(docker volume ls -q)
 
+or
+
+    docker volume ls|awk '{print $2}' |grep -v VOLUME |xargs -I {} docker volume rm {}
+
 #### To remove all untagged images
 
    docker rmi $(docker images -f "dangling=true" -q)

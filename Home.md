@@ -4,6 +4,8 @@
 
     docker
 
+    docker exec -it $(docker ps -aqf "name=^gateway$") bash
+
 the complete list of available subcommands includes:
 
     attach    Attach to a running container
